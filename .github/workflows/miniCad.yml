@@ -1,4 +1,4 @@
-name: Qt Learning
+name: miniCad-CI
 
 on:
   push:

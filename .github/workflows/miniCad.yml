@@ -3,7 +3,7 @@ name: miniCad-CI
 on:
   push:
     branches:
-      - miniCad-CIBuild
+      - miniCad_CIBuild
 
 permissions:
   contents: read

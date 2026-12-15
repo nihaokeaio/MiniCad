@@ -9,7 +9,12 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
 find_package(Qt5 COMPONENTS Widgets REQUIRED)
-find_package(OpenCASCADE REQUIRED)
+find_package(OpenCASCADE REQUIRED COMPONENTS
+    FoundationClasses
+    ModelingData
+    ModelingAlgorithms
+    Visualization
+))
 
 file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS
         Data/*.cpp
@@ -30,7 +35,6 @@ add_executable(
         ${SRC_FILES}
 )
 
-target_link_libraries(miniCad PRIVATE ${OpenCASCADE_LIBRARIES})
 target_include_directories(miniCad PRIVATE
         ${OpenCASCADE_INCLUDE_DIR}
         .
@@ -44,6 +48,10 @@ target_include_directories(miniCad PRIVATE
 target_link_libraries(miniCad PRIVATE
         Qt5::Widgets
         Qt5::Core
+        TKPrim
+        TKMesh
+        TKV3d
+        TKOpenGl
 )
 
 set_target_properties(miniCad PROPERTIES

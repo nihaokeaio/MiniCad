@@ -26,13 +26,37 @@ if ($LASTEXITCODE -ne 0) {
     throw "windeployqt failed"
 }
 
-$runtimeFiles = @(
-    "$occtRoot/win64/vc14/bin/TKMath.dll"
-    "$occtRoot/win64/vc14/bin/TKernel.dll"
-    "$OcctPackRoot/3rdparty-vc14-64/tbb-2021.13.0-x64/bin/tbb12.dll"
-    "$OcctPackRoot/3rdparty-vc14-64/jemalloc-vc14-64/bin/jemalloc.dll"
+$occtDllNames = @(
+    "TKBRep", "TKernel", "TKG2d", "TKG3d"
+    "TKGeomAlgo", "TKGeomBase", "TKHLR", "TKMath"
+    "TKMesh", "TKOpenGl", "TKPrim", "TKService"
+    "TKShHealing", "TKTopAlgo", "TKV3d"
 )
-Copy-Item -LiteralPath $runtimeFiles -Destination $deployDir
+
+foreach ($name in $occtDllNames) {
+    Copy-Item -LiteralPath "$occtRoot/win64/vc14/bin/$name.dll" `
+        -Destination $deployDir
+}
+
+$thirdPartyRoot = Join-Path $OcctPackRoot "3rdparty-vc14-64"
+
+$thirdPartyDlls = @(
+    "tbb-2021.13.0-x64/bin/tbb12.dll"
+    "jemalloc-vc14-64/bin/jemalloc.dll"
+    "freetype-2.13.3-x64/bin/freetype.dll"
+    "freeimage-3.18.0-x64/bin/FreeImage.dll"
+    "ffmpeg-3.3.4-64/bin/avcodec-57.dll"
+    "ffmpeg-3.3.4-64/bin/avformat-57.dll"
+    "ffmpeg-3.3.4-64/bin/avutil-55.dll"
+    "ffmpeg-3.3.4-64/bin/swscale-4.dll"
+    "openvr-1.14.15-64/bin/win64/openvr_api.dll"
+)
+
+foreach ($relativePath in $thirdPartyDlls) {
+    Copy-Item -LiteralPath (Join-Path $thirdPartyRoot $relativePath) `
+        -Destination $deployDir
+}
+
 
 Copy-Item "$QtRoot/plugins/platforms/qoffscreen.dll" "$deployDir/platforms/"
 

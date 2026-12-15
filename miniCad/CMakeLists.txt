@@ -14,7 +14,7 @@ find_package(OpenCASCADE REQUIRED COMPONENTS
     ModelingData
     ModelingAlgorithms
     Visualization
-))
+)
 
 file(GLOB_RECURSE SRC_FILES CONFIGURE_DEPENDS
         Data/*.cpp
